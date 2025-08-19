@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" {% if theme == 'dark' %}class="dark"{% endif %}>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="{{ refresh }}">
+    <title>Roblox Presence Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: {% if theme == 'dark' %}#121212{% else %}#ffffff{% endif %};
+            color: {% if theme == 'dark' %}#ffffff{% else %}#000000{% endif %};
+            margin: 20px;
+        }
+        table {
+            width: 100%%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid {% if theme == 'dark' %}#333{% else %}#ddd{% endif %};
+        }
+        th {
+            text-align: left;
+        }
+        input[type=text] {
+            padding: 8px;
+            width: 300px;
+        }
+        input[type=submit] {
+            padding: 8px 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Roblox Presence Tracker</h1>
+    <form method="get" action="/">
+        <input type="text" name="q" placeholder="Enter usernames (comma separated)">
+        <input type="submit" value="Search">
+    </form>
+    <p>Auto-refreshing every {{ refresh }} seconds.</p>
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Status</th>
+            <th>Last Location</th>
+        </tr>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.username }}</td>
+            <td>{{ u.status }}</td>
+            <td>{{ u.lastLocation }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
